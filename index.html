@@ -429,6 +429,9 @@ img.pic.mini{display:inline-block;width:30px;height:30px;vertical-align:middle;b
 .acctog{display:inline-flex}
 .setbtn b{white-space:nowrap}
 @media (min-width:641px) and (max-width:1020px){.setbtn{gap:8px;padding:12px}.setbtn svg.ico{width:42px;height:42px}.setbtn b{font-size:21px}.setbtn b .n{margin-left:4px}}
+.opt.pico{flex-direction:column;justify-content:center;gap:10px;text-align:center;position:relative;padding-top:18px}
+.opt.pico .k{position:absolute;left:12px;top:12px}
+.opt.pico img.pic.e{width:min(8.5em,90%);height:auto;aspect-ratio:1}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -641,7 +644,7 @@ const word=(i,l)=>l==='tw'?i.tw.han:i.hk.han;
 const roma=(i,l)=>l==='tw'?esc(i.tw.lo):`<span class="acc">${ACCN[hkAcc(i)]}</span>${sup(hkA(i).lo)}`;
 const romaPlain=(i,l)=>l==='tw'?i.tw.lo:hkA(i).lo.replace(/(\d+)/g,m=>[...m].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''));
 const LN={tw:'台語',hk:'客語'};
-const mean=i=>(i.hk&&i.hk.mean)||(i.tw&&i.tw.mean)||'';
+const mean=i=>{const h=(i.hk&&i.hk.mean)||'',t=(i.tw&&i.tw.mean)||'';return h.length>8?h:(t.length>h.length?t:h)};
 /* ---------- 聲音：packs/tw.mp3、sx.mp3、hl.mp3 ---------- */
 const audio=new Audio();const packs={};let playTok=0,lastBlob=null;
 function packURL(p,[o,l]){return(packs[p]||(packs[p]=fetch('packs/'+p+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete packs[p];throw e}))).then(b=>URL.createObjectURL(new Blob([b.slice(o,o+l)],{type:'audio/mpeg'})))}
@@ -839,7 +842,7 @@ function drawQ(){
     <div class="prog"><span>第 ${G.i+1} / ${G.qs.length} 題</span><span>答對 ${G.score}</span></div>
     ${top}<p class="prompt">${prompt}</p><p class="hint">${hint}</p>
     ${pl?`<div class="row" style="justify-content:center"><button class="btn big play" data-q="play" data-l="${pl}" type="button">▶ ${mode.startsWith('ear')?'再聽一次':'聽台語'}</button></div>`:''}
-    <div class="opts">${q.opts.map((o,k)=>`<button class="opt serif" type="button" data-q="ans" data-k="${k}"><span class="k">${KA[k]}</span>${optHTML(o)}</button>`).join('')}</div>
+    <div class="opts">${q.opts.map((o,k)=>`<button class="opt serif ${mode.startsWith('ear')?'pico':''}" type="button" data-q="ans" data-k="${k}"><span class="k">${KA[k]}</span>${optHTML(o)}</button>`).join('')}</div>
     <div id="rv"></div></div>`;
   G.answered=false;$('#quiz').focus({preventScroll:true});
   if(pl){const t=playTok;setTimeout(()=>{if(t===playTok)play(it,pl)},250)}
